@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fcfcfc;
+  --foreground: #111111;
+  --subtle: #71717a;
+  --border: #e4e4e7;
+  --card-bg: #f4f4f5;
+  --card-border: #e4e4e7;
+  --badge-bg: #ececee;
+  --badge-border: #d4d4d8;
+}
+
+html.dark {
+  --background: #0d0d0d;
+  --foreground: #ffffff;
+  --subtle: #a1a1aa;
+  --border: #27272a;
+  --card-bg: #141414;
+  --card-border: #27272a;
+  --badge-bg: #1a1a1a;
+  --badge-border: #27272a;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(201, 75, 112, 0.2);
+  color: #8c223f;
+}
+
+html.dark ::selection {
+  background-color: rgba(201, 75, 112, 0.3);
+  color: #d65d82;
+}
+
+/* Custom discreet scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c94b70;
+}
+
+/* Blinking cursor underscore */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s step-start infinite;
+}
+
+/* Subtle dot pattern grid */
+.tech-grid-pattern {
+  background-image: radial-gradient(rgba(120, 120, 120, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
