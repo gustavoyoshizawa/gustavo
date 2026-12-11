@@ -5,12 +5,14 @@
 :root {
   --background: #fcfcfc;
   --foreground: #111111;
-  --subtle: #71717a;
-  --border: #e4e4e7;
-  --card-bg: #f4f4f5;
-  --card-border: #e4e4e7;
-  --badge-bg: #ececee;
-  --badge-border: #d4d4d8;
+  --subtle: #52525b;
+  --border: #d4d4d8;
+  --control-border: #71717a;
+  --card-bg: #f6f6f7;
+  --card-border: #d4d4d8;
+  --badge-bg: #ededf0;
+  --badge-border: #c4c4cc;
+  --accent-text: #8c223f;
 }
 
 html.dark {
@@ -18,15 +20,28 @@ html.dark {
   --foreground: #ffffff;
   --subtle: #a1a1aa;
   --border: #27272a;
-  --card-bg: #141414;
+  --control-border: #71717a;
+  --card-bg: #121212;
   --card-border: #27272a;
-  --badge-bg: #1a1a1a;
-  --badge-border: #27272a;
+  --badge-bg: #1a1a1d;
+  --badge-border: #32323a;
+  --accent-text: #e57899;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-blink {
+    animation: none !important;
+  }
 }
 
 body {
@@ -71,10 +86,4 @@ html.dark ::selection {
 
 .animate-blink {
   animation: blink 1s step-start infinite;
-}
-
-/* Subtle dot pattern grid */
-.tech-grid-pattern {
-  background-image: radial-gradient(rgba(120, 120, 120, 0.15) 1px, transparent 1px);
-  background-size: 24px 24px;
 }

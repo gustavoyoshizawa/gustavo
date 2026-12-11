@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { portfolioData } from "@/data/portfolioData";
 import { Mail, FileText, ExternalLink } from "lucide-react";
-import { FaSpotify, FaLinkedin, FaGithub } from "react-icons/fa";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
@@ -17,8 +17,14 @@ export default function Hero() {
   const [displayText, setDisplayText] = useState(targetName);
   const isRunningRef = useRef(false);
 
-  // Smooth, deliberate scramble effect
+  // Smooth, deliberate scramble effect (respects prefers-reduced-motion)
   const triggerScramble = useCallback(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     if (isRunningRef.current) return;
     isRunningRef.current = true;
 
@@ -31,7 +37,6 @@ export default function Hero() {
           .split("")
           .map((char, index) => {
             if (char === " ") return " ";
-            // Resolve letter progressively
             if (index < step / 2.5) {
               return targetName[index];
             }
@@ -47,16 +52,18 @@ export default function Hero() {
       }
 
       step += 1;
-    }, 60); // Slower, more deliberate speed (60ms)
+    }, 60);
   }, [targetName]);
 
   useEffect(() => {
-    // Initial scramble on page mount after brief delay
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     const initialTimer = setTimeout(() => {
       triggerScramble();
     }, 500);
 
-    // Repeats once every 1 minute (60,000ms)
     const intervalTimer = setInterval(() => {
       triggerScramble();
     }, 60000);
@@ -68,41 +75,56 @@ export default function Hero() {
   }, [triggerScramble]);
 
   return (
-    <section id="home" className="pt-24 pb-14 sm:pt-32 sm:pb-24 scroll-mt-20">
+    <section id="home" className="pt-24 pb-10 sm:pt-28 sm:pb-14 scroll-mt-20">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 items-center">
         {/* Left Column: Title, Subtitle, Bio, Pill Links */}
         <div className="md:col-span-8 flex flex-col space-y-5 sm:space-y-6 text-left">
           {/* Main Title */}
           <div className="space-y-2">
             <h1
-              onClick={triggerScramble}
-              className="text-2xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight text-neutral-900 dark:text-white select-none transition-colors whitespace-nowrap inline-flex items-baseline cursor-pointer"
+              aria-label={targetName}
+              className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight text-neutral-900 dark:text-white transition-colors inline-flex items-baseline flex-wrap"
             >
-              <span>{displayText}</span>
-              <span className="text-[#c94b70] dark:text-[#d65d82] animate-blink font-mono font-light ml-1">
+              <span aria-hidden="true">{displayText}</span>
+              <span
+                aria-hidden="true"
+                className="text-accent-text animate-blink font-mono font-light ml-1"
+              >
                 _
               </span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-[11px] sm:text-xs font-mono text-neutral-500 dark:text-neutral-400 tracking-wider uppercase">
+            <p className="text-xs font-mono text-subtle tracking-wider uppercase">
               {personal.subtitle[language]}
             </p>
           </div>
 
-          {/* Enxuta e objetiva Bio em Poppins */}
-          <p className="text-xs sm:text-sm leading-relaxed text-neutral-700 dark:text-neutral-300 font-sans max-w-2xl">
+          {/* Bio */}
+          <p className="text-sm sm:text-base leading-relaxed text-neutral-700 dark:text-neutral-300 font-sans max-w-prose">
             {personal.bio[language]}
           </p>
 
-          {/* Pill Action Buttons: [EMAIL], [LINKEDIN], [GITHUB], [CURRÍCULO] */}
-          <div className="flex flex-wrap items-center gap-2 pt-1 sm:pt-2">
+          {/* Pill Action Buttons: Primary [CURRÍCULO] + Secondary contact links */}
+          <div className="flex flex-wrap items-center gap-2.5 pt-1 sm:pt-2">
+            {/* Resume / Currículo (Primary CTA) */}
+            <a
+              href={personal.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 px-4 py-2 min-h-[44px] sm:min-h-[38px] rounded-full text-xs font-mono font-semibold transition-all duration-200 border border-[#8c223f] bg-[#8c223f] text-white hover:bg-[#741b34] dark:border-[#e57899] dark:bg-[#e57899] dark:text-[#0d0d0d] dark:hover:bg-[#f08aa8] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{t.hero.badgeResume}</span>
+              <ExternalLink className="w-3 h-3 opacity-80" aria-hidden="true" />
+            </a>
+
             {/* Email */}
             <a
               href={`mailto:${personal.email}`}
-              className="group inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-mono transition-all duration-200 border border-neutral-300 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 text-neutral-800 dark:text-neutral-300 hover:text-[#8c223f] dark:hover:text-[#d65d82] hover:border-[#c94b70]/50 dark:hover:border-[#c94b70]/50 hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2 px-4 py-2 min-h-[44px] sm:min-h-[38px] rounded-full text-xs font-mono transition-all duration-200 border border-control-border bg-badge text-neutral-900 dark:text-neutral-100 hover:text-accent-text hover:border-accent-text hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <Mail className="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-70 group-hover:opacity-100 group-hover:text-[#c94b70]" />
+              <Mail className="w-3.5 h-3.5 text-subtle group-hover:text-accent-text transition-colors" aria-hidden="true" />
               <span>{t.hero.badgeEmail}</span>
             </a>
 
@@ -111,9 +133,9 @@ export default function Hero() {
               href={personal.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-mono transition-all duration-200 border border-neutral-300 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 text-neutral-800 dark:text-neutral-300 hover:text-[#8c223f] dark:hover:text-[#d65d82] hover:border-[#c94b70]/50 dark:hover:border-[#c94b70]/50 hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2 px-4 py-2 min-h-[44px] sm:min-h-[38px] rounded-full text-xs font-mono transition-all duration-200 border border-control-border bg-badge text-neutral-900 dark:text-neutral-100 hover:text-accent-text hover:border-accent-text hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <FaLinkedin className="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-70 group-hover:opacity-100 group-hover:text-[#c94b70]" />
+              <FaLinkedin className="w-3.5 h-3.5 text-subtle group-hover:text-accent-text transition-colors" aria-hidden="true" />
               <span>{t.hero.badgeLinkedin}</span>
             </a>
 
@@ -122,55 +144,29 @@ export default function Hero() {
               href={personal.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-mono transition-all duration-200 border border-neutral-300 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 text-neutral-800 dark:text-neutral-300 hover:text-[#8c223f] dark:hover:text-[#d65d82] hover:border-[#c94b70]/50 dark:hover:border-[#c94b70]/50 hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2 px-4 py-2 min-h-[44px] sm:min-h-[38px] rounded-full text-xs font-mono transition-all duration-200 border border-control-border bg-badge text-neutral-900 dark:text-neutral-100 hover:text-accent-text hover:border-accent-text hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <FaGithub className="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-70 group-hover:opacity-100 group-hover:text-[#c94b70]" />
+              <FaGithub className="w-3.5 h-3.5 text-subtle group-hover:text-accent-text transition-colors" aria-hidden="true" />
               <span>{t.hero.badgeGithub}</span>
-            </a>
-
-            {/* Resume / Currículo */}
-            <a
-              href={personal.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-mono transition-all duration-200 border border-neutral-400 dark:border-neutral-700 bg-neutral-200 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 hover:bg-neutral-300 dark:hover:bg-neutral-700 hover:border-[#c94b70]/50 hover:text-[#8c223f] dark:hover:text-[#d65d82] hover:-translate-y-0.5"
-            >
-              <FileText className="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-80 group-hover:opacity-100 group-hover:text-[#c94b70]" />
-              <span>{t.hero.badgeResume}</span>
-              <ExternalLink className="w-2.5 h-2.5 opacity-60" />
             </a>
           </div>
         </div>
 
-        {/* Right Column: Avatar with dashed border + Larger Size */}
+        {/* Right Column: Avatar with dashed border */}
         <div className="md:col-span-4 flex flex-col items-center md:items-end justify-center pt-2 md:pt-0">
           <div className="flex flex-col items-center space-y-3.5">
-            {/* Avatar Frame: circular, thin dashed border, slightly larger with subtle masculine rose hover glow */}
-            <div className="relative p-1.5 rounded-full border-2 border-dashed border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 transition-all duration-300 hover:border-[#c94b70] hover:shadow-[0_0_25px_rgba(201,75,112,0.2)]">
-              <div className="relative w-40 h-40 sm:w-48 sm:h-48 md:w-52 md:h-52 rounded-full overflow-hidden bg-neutral-200 dark:bg-neutral-800">
+            <div className="relative p-1.5 rounded-full border-2 border-dashed border-control-border bg-card transition-all duration-300 hover:border-accent hover:shadow-[0_0_25px_rgba(201,75,112,0.2)]">
+              <div className="relative w-40 h-40 sm:w-48 sm:h-48 md:w-52 md:h-52 rounded-full overflow-hidden bg-badge">
                 <Image
                   src={personal.avatarUrl}
                   alt={personal.fullName}
                   fill
                   priority
-                  className="object-cover grayscale contrast-110 transition-all duration-500 ease-in-out hover:grayscale-0 hover:scale-105"
+                  className="object-cover grayscale transition-all duration-500 ease-in-out hover:grayscale-0 hover:scale-105"
                   sizes="(max-width: 768px) 160px, 208px"
                 />
               </div>
             </div>
-
-            {/* Spotify Badge in pill format (Temporariamente desativado para reutilização futura com a API) */}
-            {/*
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono border border-neutral-300 dark:border-neutral-800 bg-neutral-100/90 dark:bg-neutral-900/90 backdrop-blur-sm text-neutral-600 dark:text-neutral-400 max-w-[220px]">
-              <FaSpotify className="w-3 h-3 text-emerald-500 shrink-0" />
-              <span className="truncate">{personal.spotify.statusText[language]}</span>
-              <span className="flex space-x-0.5 items-end h-2 shrink-0 opacity-70">
-                <span className="w-0.5 h-1 bg-emerald-500 animate-pulse"></span>
-                <span className="w-0.5 h-2 bg-emerald-500 animate-pulse delay-75"></span>
-                <span className="w-0.5 h-1 bg-emerald-500 animate-pulse delay-150"></span>
-              </span>
-            </div>
-            */}
           </div>
         </div>
       </div>

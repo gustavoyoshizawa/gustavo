@@ -52,6 +52,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
+      suppressHydrationWarning
       className={`dark ${crimsonText.variable} ${poppins.variable} ${jetbrainsMono.variable}`}
     >
       <head>
@@ -72,7 +73,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans bg-[#0d0d0d] text-[#ffffff] dark:bg-[#0d0d0d] dark:text-[#ffffff] selection:bg-[#c94b70]/20 selection:text-[#8c223f] dark:selection:text-[#d65d82]">
+      <body className="font-sans bg-background text-foreground selection:bg-[#c94b70]/20 selection:text-[#8c223f] dark:selection:text-[#e57899]">
         <PortfolioProvider>{children}</PortfolioProvider>
       </body>
     </html>

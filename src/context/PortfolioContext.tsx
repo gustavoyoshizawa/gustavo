@@ -21,13 +21,15 @@ const PortfolioContext = createContext<PortfolioContextType | undefined>(undefin
 export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>("pt");
   const [theme, setThemeState] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     // Read saved language or default to pt
     const savedLang = localStorage.getItem("portfolio_lang") as Language;
     if (savedLang === "pt" || savedLang === "en") {
       setLanguageState(savedLang);
+      document.documentElement.lang = savedLang === "pt" ? "pt-BR" : "en";
+    } else {
+      document.documentElement.lang = "pt-BR";
     }
 
     // Read saved theme or default to dark
@@ -44,8 +46,11 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       document.documentElement.classList.add("dark");
       localStorage.setItem("portfolio_theme", "dark");
     }
-    setMounted(true);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+  }, [language]);
 
   const toggleLanguage = () => {
     const nextLang: Language = language === "pt" ? "en" : "pt";

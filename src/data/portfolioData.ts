@@ -48,7 +48,7 @@ export interface CredentialItem {
     en: string;
   };
   type: "academic" | "aws";
-  verifyUrl: string;
+  verifyUrl?: string;
 }
 
 export const portfolioData = {
@@ -105,11 +105,10 @@ export const portfolioData = {
         ],
       },
       technologies: [
-        "Python",
-        "SQL",
-        "REST APIs",
-        "TypeScript",
-        "PostgreSQL",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "WordPress",
         "Git",
         "Scrum",
       ],
@@ -141,6 +140,8 @@ export const portfolioData = {
       },
       technologies: [
         "Python",
+        "SQL",
+        "Pandas",
         "Power BI",
         "ETL",
         "Excel",
@@ -161,7 +162,6 @@ export const portfolioData = {
         en: "Completed",
       },
       type: "academic",
-      verifyUrl: "https://www.umc.br",
     },
     {
       id: "aws-ai-practitioner",
@@ -174,7 +174,7 @@ export const portfolioData = {
       },
       type: "aws",
       verifyUrl:
-        "https://www.credly.com/organizations/amazon-web-services/badges",
+        "https://www.credly.com/badges/0a26c450-69af-4546-a877-663dc4a94d61/linked_in_profile",
     },
     {
       id: "aws-cloud-practitioner",
@@ -187,7 +187,7 @@ export const portfolioData = {
       },
       type: "aws",
       verifyUrl:
-        "https://www.credly.com/organizations/amazon-web-services/badges",
+        "https://www.credly.com/badges/3afe9f27-ed55-4ada-b3e3-70da2b8f2067/linked_in?t=tn1z85",
     },
   ] as CredentialItem[],
   projects: [
@@ -353,6 +353,7 @@ export const portfolioData = {
         badgeGithub: "[GITHUB]",
         badgeResume: "[CURRÍCULO]",
         listeningStatus: "Não estou ouvindo nada agora",
+        replayName: "Repetir animação do título",
       },
       career: {
         title: "Carreira",
@@ -367,8 +368,10 @@ export const portfolioData = {
       projects: {
         title: "Projetos",
         subtitle: "Trabalhos e soluções em dados e software",
+        searchLabel: "Buscar projetos",
         searchPlaceholder:
           "Buscar por nome, tecnologia ou tags (ex: AWS, Python, SQL)...",
+        clearSearch: "[LIMPAR]",
         noResults: "Nenhum projeto encontrado para os termos pesquisados.",
         stars: "estrelas",
         forks: "forks",
@@ -393,6 +396,7 @@ export const portfolioData = {
         badgeGithub: "[GITHUB]",
         badgeResume: "[RESUME]",
         listeningStatus: "Not listening to anything right now",
+        replayName: "Replay title animation",
       },
       career: {
         title: "Career",
@@ -407,8 +411,10 @@ export const portfolioData = {
       projects: {
         title: "Projects",
         subtitle: "Data and software engineering work",
+        searchLabel: "Search projects",
         searchPlaceholder:
           "Search by title, technology, or tags (e.g. AWS, Python, SQL)...",
+        clearSearch: "[CLEAR]",
         noResults: "No projects found matching your search.",
         stars: "stars",
         forks: "forks",
